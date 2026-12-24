@@ -1,0 +1,51 @@
+# Unity .gitignore - copy this file to the ROOT of your Unity project (next to Assets/ and Packages/).
+# Keep every .meta file committed: Unity needs them to track asset references.
+
+# Generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Never commit
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Editor / OS
+.vs/
+.vscode/
+.idea/
+.gradle/
+.DS_Store
+Thumbs.db
+ExportedObj/
+sysinfo.txt
+
+# Build output
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crash and profiler artifacts
+crashlytics-build.properties
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
