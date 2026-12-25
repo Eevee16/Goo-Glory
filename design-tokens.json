@@ -1,0 +1,21 @@
+{
+  "name": "GooGlory Monster Design Tokens",
+  "base": "terracotta / gold / glow",
+  "colors": {
+    "body": { "hex": "#E0521A", "rgb": [0.88, 0.32, 0.10] },
+    "under": { "hex": "#F2944D", "rgb": [0.95, 0.58, 0.30] },
+    "dark": { "hex": "#85290F", "rgb": [0.52, 0.16, 0.06] },
+    "gold": { "hex": "#ECB826", "rgb": [0.92, 0.72, 0.15] },
+    "wing": { "hex": "#943314", "rgb": [0.58, 0.20, 0.08] },
+    "eyeGlow": { "hex": "#FFF233", "rgb": [1.00, 0.95, 0.20], "emissive": true },
+    "mouthGlow": { "hex": "#FF4D0D", "rgb": [1.00, 0.30, 0.05], "emissive": true }
+  },
+  "combat": {
+    "weakPoint": { "hex": "#FFE633", "rgb": [1.00, 0.90, 0.20] },
+    "volley": { "hex": "#FF8C26", "rgb": [1.00, 0.55, 0.15] },
+    "stagger": { "hex": "#7380BF", "rgb": [0.45, 0.50, 0.75] },
+    "windup": { "hex": "#FFD933", "rgb": [1.00, 0.85, 0.20] },
+    "strike": { "hex": "#FF4033", "rgb": [1.00, 0.25, 0.20] },
+    "projectile": { "hex": "#B340E6", "rgb": [0.70, 0.25, 0.90] }
+  }
+}

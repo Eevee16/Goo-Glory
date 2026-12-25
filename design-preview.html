@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GooGlory Design Tokens Preview</title>
+<style>
+  :root {
+    --gg-color-body: #E0521A;
+    --gg-color-under: #F2944D;
+    --gg-color-dark: #85290F;
+    --gg-color-gold: #ECB826;
+    --gg-color-wing: #943314;
+    --gg-color-eye-glow: #FFF233;
+    --gg-color-mouth-glow: #FF4D0D;
+
+    --gg-color-weak-point: #FFE633;
+    --gg-color-volley: #FF8C26;
+    --gg-color-stagger: #7380BF;
+    --gg-color-windup: #FFD933;
+    --gg-color-strike: #FF4033;
+    --gg-color-projectile: #B340E6;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    margin: 0; padding: 2rem;
+    background: #0b0b0b;
+    color: #eaeaea;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1rem; margin: 2rem 0 0.75rem; color: var(--gg-color-gold); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  p { font-size: 0.9rem; color: #b0b0b0; margin: 0 0 1rem; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .card {
+    background: #161616;
+    border: 1px solid #262626;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .swatch {
+    width: 96px; height: 96px; border-radius: 12px;
+    border: 2px solid var(--gg-color-dark);
+    box-shadow: 0 0 0 0 var(--glow-color, transparent);
+    transition: box-shadow 0.2s;
+  }
+  .swatch.glow {
+    --glow-color: rgba(var(--glow-rgb, 255,255,255), 0.35);
+    box-shadow: 0 0 20px var(--glow-color);
+  }
+  .name { font-size: 0.8rem; color: #9a9a9a; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .hex { font-size: 0.8rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gg-color-gold); }
+  .combat { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .combat .swatch { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #262626; }
+  .note { font-size: 0.8rem; color: #7a7a7a; margin-top: 0.5rem; }
+  .monster { margin-top: 2rem; }
+  .dragon { display: inline-block; width: 40px; height: 40px; background: var(--gg-color-body); border-radius: 6px; box-shadow: 0 0 16px var(--gg-color-mouth-glow); }
+</style>
+</head>
+<body>
+
+<h1>GooGlory — Monster Design Tokens</h1>
+<p>Base palette: terracotta body, gold trim, emissive glow. Derived from the approved low-poly red dragon in <code>Assets/_Project/Editor/LowPolyDragonBuilder.cs</code>.</p>
+
+<h2>Palette</h2>
+<div class="grid">
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-body);"></div>
+    <div class="name">Body</div>
+    <div class="hex">#E0521A</div>
+    <div class="note">Dragon body / torso base</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-under);"></div>
+    <div class="name">Under</div>
+    <div class="hex">#F2944D</div>
+    <div class="note">Belly plates / underbelly</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-dark);"></div>
+    <div class="name">Dark</div>
+    <div class="hex">#85290F</div>
+    <div class="note">Jaw, brow, nostrils</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-gold);"></div>
+    <div class="name">Gold</div>
+    <div class="hex">#ECB826</div>
+    <div class="note">Horns, crest, teeth, spikes</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-wing);"></div>
+    <div class="name">Wing</div>
+    <div class="hex">#943314</div>
+    <div class="note">Wing membrane</div>
+  </div>
+  <div class="card">
+    <div class="swatch glow" style="background: var(--gg-color-eye-glow); --glow-rgb: 255,242,51;"></div>
+    <div class="name">Eye Glow</div>
+    <div class="hex">#FFF233</div>
+    <div class="note">Emissive eyes</div>
+  </div>
+  <div class="card">
+    <div class="swatch glow" style="background: var(--gg-color-mouth-glow); --glow-rgb: 255,77,13;"></div>
+    <div class="name">Mouth Glow</div>
+    <div class="hex">#FF4D0D</div>
+    <div class="note">Emissive throat / fire</div>
+  </div>
+</div>
+
+<h2>Combat Accents</h2>
+<p class="note">Reused across beast/boss monsters for weak points, projectiles, and state flashes.</p>
+<div class="grid combat">
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-weak-point);"></div>
+    <div class="name">Weak Point</div>
+    <div class="hex">#FFE633</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-volley);"></div>
+    <div class="name">Volley</div>
+    <div class="hex">#FF8C26</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-stagger);"></div>
+    <div class="name">Stagger</div>
+    <div class="hex">#7380BF</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-windup);"></div>
+    <div class="name">Windup</div>
+    <div class="hex">#FFD933</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-strike);"></div>
+    <div class="name">Strike</div>
+    <div class="hex">#FF4033</div>
+  </div>
+  <div class="card">
+    <div class="swatch" style="background: var(--gg-color-projectile);"></div>
+    <div class="name">Projectile</div>
+    <div class="hex">#B340E6</div>
+  </div>
+</div>
+
+<div class="monster">
+  <div class="dragon" title="Red dragon base"></div>
+  <div class="name" style="margin-top:0.5rem;">Approved base: red dragon</div>
+  <p class="note">New beasts pick one base + one accent + one emissive from this set. Preview scenes stay isolated from the main iso sandbox.</p>
+</div>
+
+</body>
+</html>

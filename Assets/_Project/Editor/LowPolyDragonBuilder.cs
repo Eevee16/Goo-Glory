@@ -84,7 +84,7 @@ namespace GooGlory.EditorTools
             // Chin spike
             CreateBox("ChinSpike", head.transform, new Vector3(0f, -0.85f, 0.6f), new Vector3(0.2f, 0.45f, 0.3f), matGold, Quaternion.Euler(20f, 0f, 0f));
             // Tongue + fire throat glow
-            CreateBox("Tongue", jaw.transform, new Vector3(0f, -0.05f, 0.3f), new Vector3(0.5f, 0.12f, 0.9f), matMouth);
+            CreateBox("Tongue", jaw.transform, new Vector3(0f, -0.08f, 0.3f), new Vector3(0.5f, 0.12f, 0.9f), matMouth);
             CreateBox("ThroatGlow", head.transform, new Vector3(0f, -0.4f, -0.2f), new Vector3(0.6f, 0.3f, 0.6f), matMouth);
             CreateBox("Eye_L", head.transform, new Vector3(0.72f, 0.2f, 0.5f), new Vector3(0.25f, 0.25f, 0.25f), matEye);
             CreateBox("Eye_R", head.transform, new Vector3(-0.72f, 0.2f, 0.5f), new Vector3(0.25f, 0.25f, 0.25f), matEye);
@@ -98,8 +98,8 @@ namespace GooGlory.EditorTools
                 float tx = 0.42f - (i % 2) * 0.06f;
                 CreateBox($"ToothU_L{i}", head.transform, new Vector3(tx, -0.45f, tz), new Vector3(0.14f, 0.3f, 0.18f), matGold, Quaternion.Euler(0f, 0f, 8f));
                 CreateBox($"ToothU_R{i}", head.transform, new Vector3(-tx, -0.45f, tz), new Vector3(0.14f, 0.3f, 0.18f), matGold, Quaternion.Euler(0f, 0f, -8f));
-                CreateBox($"ToothL_L{i}", jaw.transform, new Vector3(tx * 0.8f, -0.15f, tz * 0.8f + 0.1f), new Vector3(0.12f, 0.24f, 0.16f), matGold, Quaternion.Euler(0f, 0f, -8f));
-                CreateBox($"ToothL_R{i}", jaw.transform, new Vector3(-tx * 0.8f, -0.15f, tz * 0.8f + 0.1f), new Vector3(0.12f, 0.24f, 0.16f), matGold, Quaternion.Euler(0f, 0f, 8f));
+                CreateBox($"ToothL_L{i}", jaw.transform, new Vector3(tx * 0.8f, -0.12f, tz * 0.8f + 0.1f), new Vector3(0.12f, 0.24f, 0.16f), matGold, Quaternion.Euler(0f, 0f, -8f));
+                CreateBox($"ToothL_R{i}", jaw.transform, new Vector3(-tx * 0.8f, -0.12f, tz * 0.8f + 0.1f), new Vector3(0.12f, 0.24f, 0.16f), matGold, Quaternion.Euler(0f, 0f, 8f));
             }
 
             // Spine Ridge Plates
@@ -183,7 +183,7 @@ namespace GooGlory.EditorTools
 
         static void BuildLeg(Transform root, string name, float xSign, float y, float z, Material matBody, Material matGold)
         {
-            var leg = CreateBox(name, root, new Vector3(xSign, y, z), new Vector3(0.7f, 1.2f, 0.8f), matBody, Quaternion.Euler(15f, 0f, 0f));
+            var leg = CreateBox(name, root, new Vector3(xSign, y + 0.24f, z), new Vector3(0.7f, 1.2f, 0.8f), matBody, Quaternion.Euler(15f, 0f, 0f));
             CreateBox("Foot", leg.transform, new Vector3(0f, -1.0f, 0.3f), new Vector3(0.6f, 0.4f, 0.9f), matBody);
             CreateBox("Claw1", leg.transform, new Vector3(0.2f, -1.0f, 0.7f), new Vector3(0.15f, 0.3f, 0.25f), matGold);
             CreateBox("Claw2", leg.transform, new Vector3(-0.2f, -1.0f, 0.7f), new Vector3(0.15f, 0.3f, 0.25f), matGold);
