@@ -53,8 +53,8 @@ namespace GooGlory
 
         [Header("Arena bounds (camera never shows past the arena edge)")]
         [SerializeField] bool useArenaBounds;
-        [SerializeField, Tooltip("Arena corner in world X/Z.")] Vector2 arenaMin = new Vector2(-30f, -30f);
-        [SerializeField, Tooltip("Arena corner in world X/Z.")] Vector2 arenaMax = new Vector2(30f, 30f);
+        [SerializeField, Tooltip("Arena corner in world X/Z.")] Vector2 arenaMin = new Vector2(-50f, -50f);
+        [SerializeField, Tooltip("Arena corner in world X/Z.")] Vector2 arenaMax = new Vector2(50f, 50f);
 
         [Header("Shake")]
         [SerializeField, Range(0f, 1f), Tooltip("Accessibility: global multiplier for camera shake.")]

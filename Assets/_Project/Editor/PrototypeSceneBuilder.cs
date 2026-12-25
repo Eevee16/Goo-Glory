@@ -28,7 +28,7 @@ namespace GooGlory.EditorTools
         const string TuningPath = TuningDir + "/PlayerTuning.asset";
         const string SlimeDir = "Assets/_Project/Slimes";
 
-        const float ArenaHalf = 30f;   // sandbox floor is 60 x 60
+        const float ArenaHalf = 50f;   // sandbox floor is 100 x 100
 
         [MenuItem("GooGlory/Build Iso Sandbox Scene")]
         public static void Build()
@@ -64,7 +64,6 @@ namespace GooGlory.EditorTools
 
             BuildEnvironment();
             var spawner = BuildWaveSpawner(chaser, spitter);
-            BuildBoss(spawner);
             BuildTestObjects();
 
             // Camera rig (rig > camera)
@@ -180,30 +179,6 @@ namespace GooGlory.EditorTools
                 return t;
             }).ToArray();
             return spawner;
-        }
-
-        static void BuildBoss(WaveSpawner gate)
-        {
-            var root = new GameObject("Boss");
-            root.transform.position = new Vector3(0f, 0f, 24f);
-            root.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-
-            var body = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            body.name = "Body";
-            Object.DestroyImmediate(body.GetComponent<Collider>());   // the CharacterController is the collider
-            body.transform.SetParent(root.transform, false);
-            body.transform.localPosition = new Vector3(0f, 1.8f, 0f);
-            body.transform.localScale = new Vector3(3.2f, 1.8f, 3.2f);
-            body.GetComponent<Renderer>().sharedMaterial = GetMat("Boss", new Color(0.45f, 0.3f, 0.25f));
-
-            var cc = root.AddComponent<CharacterController>();
-            cc.height = 3.6f;
-            cc.radius = 1.6f;
-            cc.center = new Vector3(0f, 1.8f, 0f);
-            root.AddComponent<Hurtbox>();
-
-            var boss = root.AddComponent<BossController>();
-            AssignReference(boss, "gate", gate);
         }
 
         // ------------------------------------------------------------------ assets
