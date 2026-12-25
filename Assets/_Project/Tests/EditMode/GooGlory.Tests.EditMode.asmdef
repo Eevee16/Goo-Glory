@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "GooGlory.Runtime",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "GooGlory.Editor"
     ],
     "includePlatforms": [
         "Editor"
