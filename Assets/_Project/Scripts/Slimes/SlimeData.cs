@@ -25,7 +25,15 @@ namespace GooGlory
         /// <summary>Control: stuns enemies in the area.</summary>
         Shock,
         /// <summary>Control: drags enemies toward the center.</summary>
-        Vortex
+        Vortex,
+        /// <summary>Physical shelter that blocks projectiles and dragon nova. Shatters on charge or defiance break.</summary>
+        PumiceWall,
+        /// <summary>Two untimed buds per weapon that trigger upon hitting.</summary>
+        TwinBloom,
+        /// <summary>Area blast that stuns survivors and reduces boss defiance.</summary>
+        ClosedCircuit,
+        /// <summary>Circular healing field stopping at 60% of each hunter's max HP.</summary>
+        GoldenPollen
     }
 
     /// <summary>

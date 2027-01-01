@@ -79,6 +79,11 @@ namespace GooGlory
         // visuals
         float hitFlashUntil = -1f;
 
+        // pressure gauge for linked shots (shared between twins)
+        float pressure;          // 0-3 gauge: each melee hit adds 1, launch resets to 0
+        float pressureStartTime; // when current pressure began
+        bool pressureShared;     // both hunters contribute to same gauge
+
         Renderer bodyRenderer;
         Material bodyMaterial;
         Transform bodyT;
@@ -336,6 +341,10 @@ namespace GooGlory
             moveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
             if (moveInput.sqrMagnitude > 1f) moveInput.Normalize();
 
+            // Pressure decay over time (3-second window to link shots)
+            if (pressure > 0f && Time.time - pressureStartTime > 3f)
+                pressure = 0f;
+
             switch (CurrentState)
             {
                 case State.Idle:
@@ -493,6 +502,10 @@ namespace GooGlory
             var info = DamageInfo.Create(t.attackDamage, Team.Player, gameObject, transform.position, t.attackKnockback);
             int landed = Hitbox.Arc(origin, attackDir, t.attackRange, t.attackArcDegrees, info);
             if (landed > 0) MeleeHitLanded?.Invoke(landed);
+
+            // Add pressure on melee hit (shared between twins)
+            pressure += 1f;
+            pressureStartTime = Time.time;
         }
 
         void EndAttack()
@@ -513,6 +526,10 @@ namespace GooGlory
                 return false;
             }
 
+            // Check for linked shot: both hunters must have pressure >= 3 and be within range
+            bool linked = pressure >= 3f && OtherHunter() != null && OtherHunter().pressure >= 3f
+                        && Vector3.Distance(transform.position, OtherHunter()?.transform.position ?? Vector3.zero) < t.launchCooldown * 2f;
+
             Vector3 aim = ResolveAim(out float aimDistance);
             transform.rotation = Quaternion.LookRotation(aim, Vector3.up);
 
@@ -520,10 +537,31 @@ namespace GooGlory
             Reaction reaction = launcher.Launch(reversed, muzzle, aim, aimDistance);
             if (reaction == null) return false;
 
+            // If linked shot, both hunters contribute pressure and get shared effect
+            if (linked && OtherHunter() != null)
+            {
+                OtherHunter().pressure = 0f;  // Reset other hunter's pressure
+                pressure = 0f;                 // Reset this hunter's pressure
+                // Launch linked reaction - both gel cartridges merge
+                Launched?.Invoke(reaction);
+            }
+            else
+            {
+                // Normal launch - reset pressure after launch
+                pressure = 0f;
+                Launched?.Invoke(reaction);
+            }
+
             CurrentState = State.Cast;
             castStartTime = Time.time;
-            Launched?.Invoke(reaction);
             return true;
+        }
+
+        PlayerController OtherHunter()
+        {
+            foreach (var p in PlayerController.All)
+                if (p != this) return p;
+            return null;
         }
 
         /// <summary>

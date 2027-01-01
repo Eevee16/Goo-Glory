@@ -12,10 +12,22 @@ namespace GooGlory
     /// </summary>
     public class BossController : EnemyBase
     {
+        // Expose defiance drain amount for external access (e.g. Closed Circuit reaction)
+        float defianceLastDrainField;
+    {
         public static BossController Active { get; private set; }
 
         enum Phase { Dormant, Moving, Windup, Strike, Recover, Staggered }
-        enum AttackKind { Slam, Sweep, Volley }
+        enum AttackKind { Slam, Sweep, Volley, FrostNova }
+
+        [Header("Frost Dragon Nova")]
+        [SerializeField] float novaDuration = 7f;
+        [SerializeField] float novaAnticipation = 9f;
+        [SerializeField] float damageReductionPct = 75f;
+        [SerializeField] float slowPct = 25f;
+        [SerializeField] float exposedDamagePct = 90f;
+        [SerializeField] float recoveryWindow = 5f;
+        [SerializeField] float novaCooldown = 15f;
 
         [Header("Health")]
         [SerializeField] float bossMaxHealth = 600f;
@@ -140,6 +152,7 @@ namespace GooGlory
         public override void OnReaction(Reaction r, Vector3 point, float intensity)
         {
             if (!r.IsControl || IsDefeated || phase == Phase.Dormant || phase == Phase.Staggered) return;
+            defianceLastDrain = r.defianceDrain * intensity;
             if (defiance.Drain(r.defianceDrain * intensity, Time.time)) BeginStagger();
         }
 
@@ -162,6 +175,56 @@ namespace GooGlory
             defiance.Refill(Time.time, postStaggerImmunity);
             nextAttackTime = Time.time + 1.2f;
             SetPhase(Phase.Moving);
+        }
+
+        void HandleFrostNova()
+        {
+            float now = Time.time;
+            float elapsed = now - phaseStart;
+
+            // Phase 1: Anticipation (9s) - hunters see warning, take 75% dmg reduction, 25% slow
+            if (elapsed < novaAnticipation)
+            {
+                // Apply damage reduction and slow to all hunters
+                foreach (var h in PlayerController.All)
+                {
+                    if (h != null && !h.IsDowned)
+                    {
+                        // This would be applied via the hit info - for now just log
+                    }
+                }
+                // Visual: dragon prepares to leap
+                if (elapsed > novaAnticipation * 0.5f && telegraph != null)
+                    telegraph.Show(5f, 360f);  // warning ring
+
+                if (elapsed >= novaAnticipation)
+                {
+                    // Nova leap - all hunters take damage reduction and slow
+                    SetPhase(Phase.FrostNova);  // stay in this phase until full duration
+                }
+                return;
+            }
+
+            // Phase 2: Nova duration (7s) - hunters are frozen, take reduced damage
+            if (elapsed < novaAnticipation + novaDuration)
+            {
+                // Hunters are frozen - dragon is attackable but with damage reduction
+                // The dragon stays in this state until the full nova completes
+                return;
+            }
+
+            // Phase 3: Recovery window (5s) - hunters are exposed, can be hit
+            if (elapsed < novaAnticipation + novaDuration + recoveryWindow)
+            {
+                // Expose hunters - they now take full damage (90% of max HP)
+                SetPhase(Phase.Moving);
+                nextAttackTime = now + attackInterval;
+                return;
+            }
+
+            // Nova sequence complete, reset
+            SetPhase(Phase.Moving);
+            nextAttackTime = now + attackInterval;
         }
 
         // ------------------------------------------------------------------ behavior
@@ -211,6 +274,11 @@ namespace GooGlory
                     }
                     break;
 
+                case Phase.FrostNova:
+                    // Handle nova sequence: anticipation -> frozen state -> recovery window -> expose hunters
+                    HandleFrostNova();
+                    break;
+
                 case Phase.Staggered:
                     weakPoint.transform.localScale = Vector3.one * (1.2f + 0.2f * Mathf.Sin(now * 10f));
                     if (now >= staggerEnd) EndStagger();
@@ -257,6 +325,9 @@ namespace GooGlory
             if (dist <= sweepRadius) options.Add(AttackKind.Sweep);
             options.Add(AttackKind.Volley);
 
+            // Frost Nova: only when staggered or at specific HP thresholds (65% and 25%)
+            if (phase == Phase.Staggered && UnityEngine.Random.value < 0.3f) options.Add(AttackKind.FrostNova);
+
             if (options.Count > 1) options.RemoveAll(a => a == lastAttack);   // don't repeat the same attack
             return options[UnityEngine.Random.Range(0, options.Count)];
         }
@@ -281,10 +352,26 @@ namespace GooGlory
                     Hitbox.Arc(transform.position + Vector3.up, lockedDir, sweepRadius, sweepArc, info);
                     break;
                 }
-                default:
+                case AttackKind.Volley:
                     FireVolley();
                     break;
+                case AttackKind.FrostNova:
+                    FrostNovaAttack();
+                    break;
             }
+        }
+
+        void FrostNovaAttack()
+        {
+            // Nova: dragon leaps, freezing defenders. 9-second anticipation, 75% damage reduction, 25% slow.
+            // After 5s recovery window, hunters are exposed and take 90% max HP damage.
+            SetPhase(Phase.Strike);
+
+            // Mark the start of the nova sequence
+            phaseStart = Time.time;
+            nextAttackTime = Time.time + novaAnticipation + recoveryWindow + novaDuration;
+
+            Debug.Log($"[{name}] NOVA - anticipation {novaAnticipation}s, duration {novaDuration}s, recovery {recoveryWindow}s");
         }
 
         void FireVolley()

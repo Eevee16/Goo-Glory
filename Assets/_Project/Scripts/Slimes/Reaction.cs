@@ -26,6 +26,12 @@ namespace GooGlory
         /// <summary>Control reactions (slow / stun / pull) are the ones that drain a boss's defiance.</summary>
         public bool IsControl => impact != SlimeImpact.Burst;
 
+        // Per-reaction data keyed by impact type
+        float pumiceWallRadius;
+        int twinBloomBudCount;
+        float closedCircuitRadius;
+        float goldenPollenRadius;
+
         Reaction(SlimeData first, SlimeData second)
         {
             this.first = first;
@@ -49,6 +55,23 @@ namespace GooGlory
             pullStrength = second.pullStrength;
             defianceDrain = second.defianceDrain;
             impactColor = second.color;
+
+            // Per-reaction data
+            switch (impact)
+            {
+                case SlimeImpact.PumiceWall:
+                    pumiceWallRadius = impactRadius;
+                    break;
+                case SlimeImpact.TwinBloom:
+                    twinBloomBudCount = 2;
+                    break;
+                case SlimeImpact.ClosedCircuit:
+                    closedCircuitRadius = impactRadius;
+                    break;
+                case SlimeImpact.GoldenPollen:
+                    goldenPollenRadius = impactRadius;
+                    break;
+            }
         }
 
         /// <returns>The reaction for "first, then second", or null if either slime is missing.</returns>
